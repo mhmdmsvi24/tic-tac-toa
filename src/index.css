@@ -1,9 +1,15 @@
 @import "tailwindcss";
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+@layer utilities {
+    .brutalism {
+        @apply shadow-black shadow-[5px_5px_0_1px]
+    }
+
+    .brutalism-effect {
+        @apply transition-[transform_shadow] duration-500 hover:shadow-none hover:translate-[5px]
+    }
+
+    .brutalism-active {
+        @apply translate-[5px] shadow-none transition-none
+    }
 }

@@ -1,73 +1,53 @@
-import './App.css'
+import "./App.css";
 
-import { useRef, useState } from 'react';
+import Square from "./components/Square";
+import { checkWinner } from "./utils/helpers";
+import { useState } from "react";
 
-let boardData = {
-    "1": "",
-    "2": "",
-    "3": "",
-    "4": "",
-    "5": "",
-    "6": "",
-    "7": "",
-    "8": "",
-    "9": "",
+export default function App() {
+    const [board, setBoard] = useState(Array(9).fill(null))
+    const [xTurn, setXTurn] = useState(true)
+    let player = xTurn ? 'X' : 'O'
 
-}
+    function handleSquareClick(squareKey) {
+        if (board[squareKey]) return;
 
-function Square({ children, boardData, setBoardData, boardId, turn, setTurn, checkWinner }) {
-    const buttonRef = useRef(null)
+        const newBoard = board.slice();
+        newBoard[squareKey] = player;
 
-    function handleClick() {
-        setBoardData((prev) => {
-            let newBoard = Object.assign({}, prev)
-            newBoard[boardId] = turn
-
-            checkWinner(newBoard)
-            return newBoard
-        })
-        setTurn(prev => prev == "X" ? "O" : "X")
-        buttonRef.current.disabled = true
-    }
-
-    return (
-        <button
-            className='p-1 font-bold text-6xl text-blue-500/75 aspect-square border border-black rounded-lg disabled:bg-gray-400 disabled:text-blue-800'
-            onClick={handleClick}
-            ref={buttonRef}
-        >
-            {children}
-        </button>
-    );
-}
-
-function App() {
-    const [board, setBoard] = useState(boardData)
-    const [turn, setTurn] = useState("X")
-    const [winner, setWinner] = useState(false)
-
-    function checkWinner(board) {
-        if (board["1"] == board["2"] && board["2"] == board["3"]) {
-            setWinner(!winner)
+        if (checkWinner(newBoard, player)) {
+            setBoard(newBoard);
+            return;
         }
+
+        setBoard(newBoard);
+        setXTurn(!xTurn);
     }
 
+    let winner = checkWinner(board, player)
+    let status = winner ? `${player} Won` : `${player}'s turn`
+
     return (
-        <main className='h-svh grid place-items-center'>
-            <div>{winner && `${turn} Won the Game` || `It's ${turn} turn`}</div>
-            <div className="grid grid-cols-3 w-[400px] aspect-square gap-2">
-                {/*  */}
-                {Object.entries(board).map(
-                    ([k, v]) =>
-                        <Square boardData={board} setBoardData={setBoard} boardId={k}
-                            turn={turn} setTurn={setTurn} checkWinner={checkWinner} key={k}>
-                            {v}
-                        </Square>
-                )}
-                {/*  */}
+        <main className="h-svh flex flex-col items-center justify-center gap-4">
+            <div className="flex items-center justify-center brutalism rounded-lg">
+                <div className="text-white font-bold text-6xl w-[500px] py-2 px-4 bg-blue-400 rounded-lg text-center">
+                    <p>{status}</p>
+                </div>
+            </div>
+            <div className="mx-auto">
+                <div className="grid grid-cols-3 w-[500px] gap-3 h-fit">
+                    {
+                        Object.entries(board).map(
+                            ([k, v]) =>
+                                <Square key={k}
+                                    handleSquareClick={() => handleSquareClick(k)}
+                                >
+                                    {v}
+                                </Square>
+                        )
+                    }
+                </div>
             </div>
         </main>
     )
 }
-
-export default App
