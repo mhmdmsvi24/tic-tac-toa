@@ -13,3 +13,11 @@
         @apply translate-[5px] shadow-none transition-none
     }
 }
+
+@theme {
+    --color-sky-blue: #8ecae6;
+    --color-blue-green: #8ecae6;
+    --color-deep-space: #023047;
+    --color-amber-flame: #FFB703;
+    --color-orange: #FB8500;
+}
