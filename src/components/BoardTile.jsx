@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useRef } from 'react'
 
 function BoardTile({ children, handleSquareClick }) {
@@ -8,6 +9,13 @@ function BoardTile({ children, handleSquareClick }) {
     buttonRef.current.classList.add('brutalism-active')
     handleSquareClick()
   }
+
+  useEffect(() => {
+    if (!children) {
+      buttonRef.current.disabled = false
+      buttonRef.current.classList.remove('brutalism-active')
+    }
+  }, [children])
 
   return (
     <button

@@ -2,15 +2,23 @@
 
 @layer utilities {
   .brutalism {
-    @apply shadow-black shadow-[5px_5px_0_1px];
+    @apply shadow-black shadow-[3px_3px_0_1px] border-2 border-black;
+  }
+
+  .brutalism-md {
+    @apply shadow-black shadow-[8px_8px_0_1px] border-2 border-black;
   }
 
   .brutalism-effect {
     @apply transition-[transform_shadow] duration-500 hover:shadow-none hover:translate-[5px];
   }
 
+  .brutalism-active-md {
+    @apply transition-[transform_shadow] duration-500 hover:shadow-none hover:translate-2;
+  }
+
   .brutalism-active {
-    @apply translate-[5px] shadow-none transition-none;
+    @apply translate-[5px] shadow-none transition-none border-none;
   }
 }
 

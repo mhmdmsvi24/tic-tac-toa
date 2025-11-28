@@ -1,7 +1,7 @@
 import BoardTile from './BoardTile'
 import { checkWinner } from '../utils/helpers'
 
-export default function Board({ board, setBoard, setXTurn, player }) {
+export default function Board({ board, setBoard, setXTurn, player, setShowWinModal }) {
   function handleSquareClick(tileID) {
     if (board[tileID]) return
 
@@ -10,6 +10,7 @@ export default function Board({ board, setBoard, setXTurn, player }) {
 
     if (checkWinner(newBoard, player)) {
       setBoard(newBoard)
+      setShowWinModal((prev) => !prev)
       return
     }
 
