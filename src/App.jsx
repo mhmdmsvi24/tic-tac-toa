@@ -31,7 +31,7 @@ export default function App() {
     <main className="h-svh flex flex-col items-center justify-center gap-4 bg-sky-blue">
       <PlayerTurn status={status} />
       <Board board={board} setBoard={setBoard} setXTurn={setXTurn} player={player} setShowWinModal={setShowWinModal} />
-      <EventModal visibility={showWinModal} restartButton={restartGame} nextRoundButton={nextRound} />
+      <EventModal visibility={showWinModal} restartButton={restartGame} nextRoundButton={nextRound} data={winner} />
     </main>
   )
 }

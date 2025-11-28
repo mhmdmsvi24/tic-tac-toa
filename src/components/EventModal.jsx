@@ -1,6 +1,6 @@
 import Button from './ui/Button'
 
-const EventModal = ({ visibility, restartButton, nextRoundButton }) => {
+const EventModal = ({ visibility, restartButton, nextRoundButton, data }) => {
   return (
     <div
       className={`w-full h-svh absolute grid place-items-center
@@ -16,7 +16,7 @@ const EventModal = ({ visibility, restartButton, nextRoundButton }) => {
         </div> */}
         <div className="h-full font-bold text-4xl text-center flex flex-col justify-between items-center">
           {/* Top description */}
-          <div className="flex justify-center items-center h-full">Text</div>
+          <div className="flex justify-center items-center h-full">{data} WON</div>
           {/* Buttons */}
           <div className="flex justify-between items-center gap-4 w-full">
             <Button onClick={restartButton}>Restart</Button>
