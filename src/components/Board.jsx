@@ -21,9 +21,9 @@ export default function Board({ board, setBoard, setXTurn, player, setShowWinMod
   return (
     <div className="mx-auto">
       <div className="grid grid-cols-3 w-[500px] gap-3 h-fit">
-        {Object.entries(board).map(([k, v]) => (
-          <BoardTile key={k} handleSquareClick={() => handleSquareClick(k)}>
-            {v}
+        {board.map((val, ind) => (
+          <BoardTile key={ind} handleSquareClick={() => handleSquareClick(ind)}>
+            {val}
           </BoardTile>
         ))}
       </div>
