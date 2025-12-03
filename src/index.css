@@ -6,7 +6,7 @@
   }
 
   .brutalism-md {
-    @apply shadow-black shadow-[8px_8px_0_1px] border-2 border-black;
+    @apply shadow-black shadow-[5px_5px_0_1px] border-4 border-black;
   }
 
   .brutalism-effect {
