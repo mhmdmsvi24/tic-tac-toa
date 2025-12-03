@@ -1,0 +1,34 @@
+import PointBar from './PointBar'
+
+export default function Header({ playersScore }) {
+  return (
+    <header className="absolute w-full top-0 bg-deep-space/80 py-4">
+      <div className="container mx-auto text-sky-blue font-bold text-4xl px-4">
+        <div className="flex justify-between items-center">
+          {/* Left */}
+          <div className="flex gap-5 items-center">
+            <div>X</div>
+            <div className="flex gap-2">
+              {Array(playersScore['X'])
+                .fill(0)
+                .map((_, i) => (
+                  <PointBar key={i} />
+                ))}
+            </div>
+          </div>
+          {/* Right */}
+          <div className="flex gap-5 items-center">
+            <div className="order-1">O</div>
+            <div className="flex gap-2">
+              {Array(playersScore['O'])
+                .fill(0)
+                .map((_, i) => (
+                  <PointBar key={i} />
+                ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

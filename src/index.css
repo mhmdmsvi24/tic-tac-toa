@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'jua-regular';
+  src:
+    url('jua-regular-webfont.woff2') format('woff2'),
+    url('jua-regular-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
 @layer utilities {
   .brutalism {
     @apply shadow-black shadow-[3px_3px_0_1px] border-2 border-black;
@@ -20,6 +29,12 @@
   .brutalism-active {
     @apply translate-[5px] shadow-none transition-none border-none;
   }
+
+  /*  */
+
+  .point-bar {
+    @apply h-7 w-3 bg-amber-flame rotate-30 rounded-sm;
+  }
 }
 
 @theme {
@@ -28,4 +43,12 @@
   --color-deep-space: #023047;
   --color-amber-flame: #ffb703;
   --color-orange: #fb8500;
+  /*  */
+  --font-jua: 'jua-regular';
+}
+
+html {
+  font-family: 'jua-regular';
+  font-size: 16px;
+  user-select: none;
 }
