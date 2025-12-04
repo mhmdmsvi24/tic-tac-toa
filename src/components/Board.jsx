@@ -1,7 +1,7 @@
-import BoardTile from './BoardTile'
+import BoardTile from './ui/BoardTile'
 import { checkWinner } from '../utils/helpers'
 
-export default function Board({ board, setBoard, setXTurn, player, setShowWinModal }) {
+export default function Board({ board, setBoard, setXTurn, player, nextRound, setShowConfetti }) {
   function handleSquareClick(tileID) {
     if (board[tileID]) return
 
@@ -10,7 +10,14 @@ export default function Board({ board, setBoard, setXTurn, player, setShowWinMod
 
     if (checkWinner(newBoard, player)) {
       setBoard(newBoard)
-      setShowWinModal((prev) => !prev)
+      setShowConfetti(true)
+
+      // Go to next run with a delay to be able to update the board
+      setTimeout(() => {
+        setShowConfetti(false)
+        nextRound(player)
+      }, 5000)
+
       return
     }
 

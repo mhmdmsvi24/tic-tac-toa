@@ -1,4 +1,4 @@
-import PointBar from './PointBar'
+import PointBar from './ui/PointBar'
 
 export default function Header({ playersScore }) {
   return (
@@ -8,7 +8,7 @@ export default function Header({ playersScore }) {
           {/* Left */}
           <div className="flex gap-5 items-center">
             <div>X</div>
-            <div className="flex gap-3">
+            <div className="flex gap-2 items-center">
               {Array(playersScore['X'])
                 .fill(0)
                 .map((_, i) => (
@@ -19,7 +19,7 @@ export default function Header({ playersScore }) {
           {/* Right */}
           <div className="flex gap-5 items-center">
             <div className="order-1">O</div>
-            <div className="flex gap-3">
+            <div className="flex gap-2 items-center">
               {Array(playersScore['O'])
                 .fill(0)
                 .map((_, i) => (
