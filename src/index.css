@@ -9,34 +9,6 @@
   font-style: normal;
 }
 
-@layer utilities {
-  .brutalism {
-    @apply shadow-black shadow-[3px_3px_0_1px] border-2 border-black;
-  }
-
-  .brutalism-md {
-    @apply shadow-black shadow-[5px_5px_0_1px] border-4 border-black;
-  }
-
-  .brutalism-effect {
-    @apply transition-[transform_shadow] duration-500 hover:shadow-none hover:translate-[5px];
-  }
-
-  .brutalism-active-md {
-    @apply transition-[transform_shadow] duration-500 hover:shadow-none hover:translate-2;
-  }
-
-  .brutalism-active {
-    @apply translate-[5px] shadow-none transition-none border-none;
-  }
-
-  /*  */
-
-  .point-bar {
-    @apply h-7 w-3 bg-amber-flame rotate-30 rounded-sm;
-  }
-}
-
 @theme {
   --color-sky-blue: #8ecae6;
   --color-blue-green: #8ecae6;
