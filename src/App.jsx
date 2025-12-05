@@ -19,7 +19,7 @@ export default function App() {
   let winner = checkWinner(board, player)
   let status = winner ? `${winner} WON The Round` : `${player}`
   // --- Each Player Data ---
-  const initialScores = { X: 0, O: 0 }
+  const initialScores = { X: 10, O: 10 }
   const [playersScore, setPlayersScore] = useState(initialScores)
   const [showWinModal, setShowWinModal] = useState(false)
   // --- Confetti ---
