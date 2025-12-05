@@ -16,7 +16,7 @@ export default function Board({ board, setBoard, setXTurn, player, nextRound, se
       setTimeout(() => {
         setShowConfetti(false)
         nextRound(player)
-      }, 5000)
+      }, 2500)
 
       return
     }

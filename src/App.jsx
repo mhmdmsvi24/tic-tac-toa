@@ -1,10 +1,10 @@
 import './App.css'
 
 import Board from './components/Board'
+import { Confetti } from './utils/helpers'
 import EventModal from './components/EventModal'
 import Header from './components/Header'
 import PlayerTurn from './components/ui/PlayerTurn'
-import PrideConfetti from './components/ui/PrideConfetti'
 import { checkWinner } from './utils/helpers'
 import { useState } from 'react'
 
@@ -41,9 +41,12 @@ export default function App() {
     }))
   }
 
+  if (showConfetti) {
+    Confetti(winner == 'X' ? 'left' : 'right')
+  }
+
   return (
     <>
-      {showConfetti && <PrideConfetti side={winner == 'X' ? 'left' : 'right'} />}
       <Header playersScore={playersScore} />
       <main className="h-svh flex flex-col items-center justify-center gap-4 bg-sky-blue">
         <PlayerTurn status={status} />
